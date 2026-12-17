@@ -1,0 +1,32 @@
+<%- include('../partials/head', { title }) %>
+
+<div class="app-shell" data-ejs-shell="true" data-role="<%= workspaceRole %>">
+  <%- include('../partials/sidebar', { navItems }) %>
+
+  <main class="main-area">
+    <%- include('../partials/topbar', { roleLabel, workspaceRole }) %>
+
+    <div class="content pb-5">
+      <%- include('../partials/flash') %>
+      <section id="content">
+        <div class="skeleton"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal fade" id="app-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="app-modal-title">Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="app-modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+<%- include('../partials/scripts', { includeChart: true, scripts: ['/assets/theme.js', '/assets/app.js', '/assets/member-profile.js'] }) %>

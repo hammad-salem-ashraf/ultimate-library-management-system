@@ -1,0 +1,10 @@
+const router=require('express').Router();
+const {param,body}=require('express-validator');
+const {requireAuth}=require('../middleware/auth');
+const {requirePermission}=require('../middleware/rbac');
+const c=require('../controllers/academicCalendarController');
+router.get('/',requireAuth,c.list);
+router.post('/',requireAuth,requirePermission('settings:manage'),body('name').notEmpty(),body('start_date').isISO8601(),body('end_date').isISO8601(),c.create);
+router.put('/:id',requireAuth,requirePermission('settings:manage'),param('id').isInt(),body('name').notEmpty(),body('start_date').isISO8601(),body('end_date').isISO8601(),c.update);
+router.delete('/:id',requireAuth,requirePermission('settings:manage'),param('id').isInt(),c.remove);
+module.exports=router;

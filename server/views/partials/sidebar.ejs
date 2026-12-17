@@ -1,0 +1,30 @@
+<aside id="sidebar" class="sidebar">
+  <a class="brand d-flex align-items-center" href="/">
+    <span class="brand-mark">U</span>
+    <span class="text-truncate"><%= libraryName %></span>
+  </a>
+
+  <div class="flex-grow-1 overflow-auto">
+    <div class="side-label">Workspace</div>
+    <nav class="nav flex-column gap-1">
+      <% (navItems || []).forEach(function(item) { %>
+        <a href="#<%= item.id %>" class="nav-link <%= item.id === 'dashboard' ? 'active' : '' %>" data-page="<%= item.id %>">
+          <i class="bi <%= item.icon %> nav-icon"></i>
+          <span><%= item.label %></span>
+        </a>
+      <% }) %>
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom pt-3 border-top">
+    <div class="side-label">Session</div>
+    <a href="#profile" class="nav-link" data-page="profile">
+      <i class="bi bi-person-circle nav-icon"></i>
+      <span>My account</span>
+    </a>
+    <button class="nav-link btn w-100 text-start border-0" id="logout" type="button">
+      <i class="bi bi-box-arrow-right nav-icon"></i>
+      <span>Sign out</span>
+    </button>
+  </div>
+</aside>

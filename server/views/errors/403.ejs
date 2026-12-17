@@ -1,0 +1,13 @@
+<%- include('../partials/head', { title, bodyClass: 'auth-page' }) %>
+
+<main class="auth-card text-center">
+  <div class="display-4 text-danger mb-3"><i class="bi bi-shield-lock"></i></div>
+  <h1 class="h3 fw-bold">Access Denied (403)</h1>
+  <p class="text-secondary mt-2 mb-4"><%= message || 'You do not have permission to access this resource.' %></p>
+  <div class="d-grid gap-2">
+    <a href="/dashboard" class="btn btn-success">Return to workspace</a>
+    <a href="/" class="btn btn-outline-secondary">Go to home page</a>
+  </div>
+</main>
+
+<%- include('../partials/scripts', { scripts: ['/assets/theme.js'] }) %>

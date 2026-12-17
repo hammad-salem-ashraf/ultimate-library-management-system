@@ -1,0 +1,10 @@
+const s=require('../services/facilityService');
+exports.rooms=async(req,res,next)=>{try{res.json({success:true,rooms:await s.rooms()})}catch(e){next(e)}};
+exports.createRoom=async(req,res,next)=>{try{res.status(201).json({success:true,room_id:await s.createRoom(req.body,req.session.user)})}catch(e){next(e)}};
+exports.reserve=async(req,res,next)=>{try{res.status(201).json({success:true,reservation:await s.reserveRoom(Number(req.params.roomId),req.body,req.session.user)})}catch(e){next(e)}};
+exports.mine=async(req,res,next)=>{try{res.json({success:true,reservations:await s.myRoomReservations(req.session.user)})}catch(e){next(e)}};
+exports.visits=async(req,res,next)=>{try{res.json({success:true,visits:await s.myVisits(req.session.user)})}catch(e){next(e)}};
+exports.cancel=async(req,res,next)=>{try{await s.cancelRoomReservation(Number(req.params.id),req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.checkin=async(req,res,next)=>{try{res.status(201).json({success:true,visitor_id:await s.checkin(req.body,req.session.user)})}catch(e){next(e)}};
+exports.checkout=async(req,res,next)=>{try{await s.checkout(Number(req.params.id),req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.visitors=async(req,res,next)=>{try{res.json({success:true,visitors:await s.visitors(req.query)})}catch(e){next(e)}};

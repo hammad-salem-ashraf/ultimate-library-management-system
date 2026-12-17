@@ -1,0 +1,11 @@
+const router=require('express').Router();
+const {param,body}=require('express-validator');
+const {requireAuth}=require('../middleware/auth');
+const {requirePermission}=require('../middleware/rbac');
+const controller=require('../controllers/catalogMetadataController');
+router.use(requireAuth);
+router.get('/:kind',requirePermission('books:view'),param('kind').isIn(['categories','publishers','authors']),controller.list);
+router.post('/:kind',requirePermission('books:edit'),param('kind').isIn(['categories','publishers','authors']),body().isObject(),controller.create);
+router.put('/:kind/:id',requirePermission('books:edit'),param('kind').isIn(['categories','publishers','authors']),param('id').isInt(),body().isObject(),controller.update);
+router.delete('/:kind/:id',requirePermission('books:edit'),param('kind').isIn(['categories','publishers','authors']),param('id').isInt(),controller.archive);
+module.exports=router;

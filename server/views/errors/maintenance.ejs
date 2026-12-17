@@ -1,0 +1,10 @@
+<%- include('../partials/head', { title, bodyClass: 'auth-page' }) %>
+
+<main class="auth-card text-center">
+  <div class="display-4 text-warning mb-3"><i class="bi bi-tools"></i></div>
+  <h1 class="h3 fw-bold">Scheduled Maintenance</h1>
+  <p class="text-secondary mt-2 mb-4"><%= message || 'The library system is temporarily undergoing maintenance.' %></p>
+  <a href="/login" class="btn btn-outline-success w-100">Administrator sign in</a>
+</main>
+
+<%- include('../partials/scripts', { scripts: ['/assets/theme.js'] }) %>

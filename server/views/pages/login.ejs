@@ -1,0 +1,36 @@
+<%- include('../partials/head', { title, bodyClass: 'auth-page' }) %>
+
+<main class="auth-card">
+  <a class="brand d-inline-flex align-items-center" href="/">
+    <span class="brand-mark">U</span>
+    <span><%= libraryName %></span>
+  </a>
+  <h1 class="h3 fw-bold mt-4">Welcome back</h1>
+  <p class="auth-intro">Sign in to your library workspace.</p>
+
+  <%- include('../partials/flash') %>
+  <div id="form-message" class="alert d-none" role="alert"></div>
+
+  <form id="login-form">
+    <div class="mb-3">
+      <label class="form-label fw-semibold" for="login-username">Username</label>
+      <input id="login-username" class="form-control" name="username" autocomplete="username" required>
+    </div>
+    <div class="mb-2">
+      <label class="form-label fw-semibold" for="login-password">Password</label>
+      <input id="login-password" class="form-control" type="password" name="password" autocomplete="current-password" required>
+    </div>
+    <div class="text-end mb-4">
+      <a href="/password-recovery">Forgot password?</a>
+    </div>
+    <button class="btn btn-success w-100 py-3" type="submit">
+      <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
+    </button>
+  </form>
+
+  <p class="text-center text-secondary mt-4 mb-0">
+    New to the library? <a href="/register">Create an account</a>
+  </p>
+</main>
+
+<%- include('../partials/scripts', { scripts: ['/assets/theme.js', '/assets/auth.js'] }) %>

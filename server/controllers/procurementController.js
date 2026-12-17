@@ -1,0 +1,9 @@
+const s=require('../services/procurementService');
+exports.suppliers=async(req,res,next)=>{try{res.json({success:true,suppliers:await s.suppliers()})}catch(e){next(e)}};
+exports.createSupplier=async(req,res,next)=>{try{res.status(201).json({success:true,supplier_id:await s.createSupplier(req.body,req.session.user)})}catch(e){next(e)}};
+exports.updateSupplier=async(req,res,next)=>{try{await s.updateSupplier(Number(req.params.id),req.body,req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.orders=async(req,res,next)=>{try{res.json({success:true,orders:await s.orders()})}catch(e){next(e)}};
+exports.createOrder=async(req,res,next)=>{try{res.status(201).json({success:true,order:await s.createOrder(req.body,req.session.user)})}catch(e){next(e)}};
+exports.transition=async(req,res,next)=>{try{res.json({success:true,order:await s.transition(Number(req.params.id),req.params.action,req.session.user)})}catch(e){next(e)}};
+exports.receive=async(req,res,next)=>{try{res.json({success:true,delivery:await s.receive(Number(req.params.id),req.body,req.session.user)})}catch(e){next(e)}};
+exports.invoice=async(req,res,next)=>{try{res.status(201).json({success:true,invoice_id:await s.invoice(Number(req.params.id),req.body,req.session.user)})}catch(e){next(e)}};

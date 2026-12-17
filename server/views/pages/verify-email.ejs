@@ -1,0 +1,20 @@
+<%- include('../partials/head', { title, bodyClass: 'auth-page' }) %>
+
+<main class="auth-card">
+  <a class="brand d-inline-flex align-items-center" href="/">
+    <span class="brand-mark">U</span>
+    <span><%= libraryName %></span>
+  </a>
+  <h1 class="h3 fw-bold mt-4">Email verification</h1>
+  <p class="auth-intro">Confirming your institutional email address.</p>
+
+  <div id="verification-message" class="alert alert-info" role="alert">
+    Verifying your email token…
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/login" class="btn btn-success w-100 py-3">Proceed to sign in</a>
+  </div>
+</main>
+
+<%- include('../partials/scripts', { scripts: ['/assets/theme.js', '/assets/auth.js'] }) %>

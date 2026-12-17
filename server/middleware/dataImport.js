@@ -1,0 +1,3 @@
+const multer=require('multer');const fs=require('fs');const path=require('path');const crypto=require('crypto');const config=require('../config/config');
+fs.mkdirSync(config.uploadDir,{recursive:true});
+module.exports=multer({storage:multer.diskStorage({destination:(_r,_f,cb)=>cb(null,config.uploadDir),filename:(_r,f,cb)=>cb(null,`import-${crypto.randomUUID()}${path.extname(f.originalname).toLowerCase()}`)}),limits:{fileSize:config.maxFileSize,files:1},fileFilter:(_r,f,cb)=>{const ext=path.extname(f.originalname).toLowerCase();cb(['.csv','.xlsx'].includes(ext)?null:Object.assign(new Error('Only CSV and XLSX imports are supported'),{status:400}),['.csv','.xlsx'].includes(ext))}}).single('file');

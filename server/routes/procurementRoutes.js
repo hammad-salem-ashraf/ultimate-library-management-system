@@ -1,0 +1,11 @@
+const router=require('express').Router();const {param,body}=require('express-validator');const {requireAuth}=require('../middleware/auth');const {requirePermission}=require('../middleware/rbac');const c=require('../controllers/procurementController');
+router.use(requireAuth,requirePermission('acquisition:manage'));
+router.get('/suppliers',c.suppliers);router.post('/suppliers',body('company_name').notEmpty(),c.createSupplier);router.put('/suppliers/:id',param('id').isInt(),c.updateSupplier);
+router.get('/orders',c.orders);router.post('/orders',body('supplier_id').isInt(),body('items').isArray({min:1}),c.createOrder);
+const action=name=>(req,res,next)=>{req.params.action=name;next()};
+router.patch('/orders/:id/submit',param('id').isInt(),action('submit'),c.transition);
+router.patch('/orders/:id/approve',requirePermission('procurement:approve'),param('id').isInt(),action('approve'),c.transition);
+router.patch('/orders/:id/send',param('id').isInt(),action('send'),c.transition);
+router.post('/orders/:id/deliveries',param('id').isInt(),body('items').isArray({min:1}),c.receive);
+router.post('/orders/:id/invoices',param('id').isInt(),body('invoice_number').notEmpty(),c.invoice);
+module.exports=router;

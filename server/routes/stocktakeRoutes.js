@@ -1,0 +1,13 @@
+const router=require('express').Router();
+const {param,body}=require('express-validator');
+const {requireAuth}=require('../middleware/auth');
+const {requirePermission}=require('../middleware/rbac');
+const c=require('../controllers/stocktakeController');
+router.use(requireAuth,requirePermission('copies:manage'));
+router.get('/',c.list);
+router.post('/',body('notes').optional().isString(),c.start);
+router.get('/:id',param('id').isInt(),c.report);
+router.post('/:id/count',param('id').isInt(),body('code').notEmpty(),c.count);
+router.post('/:id/complete',param('id').isInt(),c.complete);
+router.post('/:id/adjust-lost',param('id').isInt(),body('copy_ids').isArray({min:1}),c.adjust);
+module.exports=router;

@@ -1,0 +1,15 @@
+<%- include('../partials/head', { title, bodyClass: 'auth-page' }) %>
+
+<main class="auth-card text-center">
+  <div class="display-4 text-danger mb-3"><i class="bi bi-exclamation-octagon"></i></div>
+  <h1 class="h3 fw-bold"><%= title || 'Server Error' %> (<%= status || 500 %>)</h1>
+  <p class="text-secondary mt-2 mb-4"><%= message || 'An unexpected error occurred while processing your request.' %></p>
+  <% if (stack) { %>
+    <pre class="text-start small bg-body-tertiary p-3 rounded-3 overflow-auto" style="max-height:180px"><%= stack %></pre>
+  <% } %>
+  <div class="d-grid gap-2 mt-3">
+    <a href="/" class="btn btn-success">Return home</a>
+  </div>
+</main>
+
+<%- include('../partials/scripts', { scripts: ['/assets/theme.js'] }) %>

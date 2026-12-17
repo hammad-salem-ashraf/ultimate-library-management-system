@@ -1,0 +1,11 @@
+const router=require('express').Router();
+const {param,body,query}=require('express-validator');
+const {requireAuth}=require('../middleware/auth');
+const {requirePermission}=require('../middleware/rbac');
+const c=require('../controllers/acquisitionController');
+router.use(requireAuth);
+router.get('/',requirePermission('acquisition:request'),query('page').optional().isInt(),query('limit').optional().isInt(),c.list);
+router.post('/',requirePermission('acquisition:request'),body('title').trim().notEmpty(),c.create);
+router.patch('/:id/status',requirePermission('acquisition:manage'),param('id').isInt(),body('status').isIn(['review','approved','rejected','purchased']),c.status);
+router.delete('/:id',requirePermission('acquisition:request'),param('id').isInt(),c.cancel);
+module.exports=router;

@@ -1,0 +1,16 @@
+const router=require('express').Router();const {param,body}=require('express-validator');const {requireAuth}=require('../middleware/auth');const {requirePermission}=require('../middleware/rbac');const c=require('../controllers/communityController');
+router.use(requireAuth);
+router.get('/faqs',c.faqs);
+router.post('/faqs',requirePermission('notifications:manage'),body('question').notEmpty(),body('answer').notEmpty(),c.createFaq);
+router.put('/faqs/:id',requirePermission('notifications:manage'),param('id').isInt(),c.updateFaq);
+router.delete('/faqs/:id',requirePermission('notifications:manage'),param('id').isInt(),c.archiveFaq);
+router.get('/announcements',c.announcements);
+router.post('/announcements',requirePermission('notifications:manage'),body('title').notEmpty(),body('content').notEmpty(),c.createAnnouncement);
+router.delete('/announcements/:id',requirePermission('notifications:manage'),param('id').isInt(),c.archiveAnnouncement);
+router.get('/feedback',c.feedback);
+router.post('/feedback',body('subject').notEmpty(),body('message').notEmpty(),body('rating').optional().isInt({min:1,max:5}),c.createFeedback);
+router.patch('/feedback/:id',requirePermission('notifications:manage'),param('id').isInt(),body('status').optional().isIn(['open','in_progress','resolved','closed']),c.respondFeedback);
+router.get('/complaints',c.complaints);
+router.post('/complaints',body('title').notEmpty(),body('description').notEmpty(),body('priority').optional().isIn(['low','medium','high','urgent']),c.createComplaint);
+router.patch('/complaints/:id',requirePermission('notifications:manage'),param('id').isInt(),body('status').isIn(['in_progress','resolved','rejected','closed']),c.updateComplaint);
+module.exports=router;

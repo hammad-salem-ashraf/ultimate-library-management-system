@@ -1,0 +1,24 @@
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-light mobile-menu" id="menu" type="button" aria-label="Open navigation">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+    <div>
+      <div class="eyebrow"><%= roleLabel %> workspace</div>
+      <div class="small text-secondary"><%= libraryName %></div>
+    </div>
+  </div>
+  <div class="d-flex align-items-center gap-2 gap-md-3 topbar-user">
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="theme-toggle" title="Toggle light or dark theme">
+      <i class="bi bi-moon-stars"></i>
+    </button>
+    <button class="btn btn-light position-relative" data-page="notifications" title="Notifications" type="button">
+      <i class="bi bi-bell"></i>
+      <span id="unread-count" class="badge rounded-pill text-bg-success ms-1 d-none">0</span>
+    </button>
+    <span id="user-name" class="fw-semibold d-none d-sm-inline">
+      <%= user ? `${user.first_name} ${user.last_name}` : '' %>
+    </span>
+    <span class="brand-mark m-0"><%= (workspaceRole || 'U').slice(0, 1).toUpperCase() %></span>
+  </div>
+</header>

@@ -1,0 +1,47 @@
+<%- include('../partials/head', { title, bodyClass: 'auth-page' }) %>
+
+<main class="auth-card">
+  <a class="brand d-inline-flex align-items-center" href="/">
+    <span class="brand-mark">U</span>
+    <span><%= libraryName %></span>
+  </a>
+  <h1 class="h3 fw-bold mt-4">Join the library</h1>
+  <p class="auth-intro">Create a student account. Your account will be activated after email verification.</p>
+
+  <%- include('../partials/flash') %>
+  <div id="form-message" class="alert d-none" role="alert"></div>
+
+  <form id="register-form">
+    <div class="row g-3">
+      <div class="col-6">
+        <label class="form-label fw-semibold" for="reg-first">First name</label>
+        <input id="reg-first" class="form-control" name="first_name" required>
+      </div>
+      <div class="col-6">
+        <label class="form-label fw-semibold" for="reg-last">Last name</label>
+        <input id="reg-last" class="form-control" name="last_name" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="reg-username">Username</label>
+        <input id="reg-username" class="form-control" name="username" autocomplete="username" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="reg-email">Institution email</label>
+        <input id="reg-email" class="form-control" type="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="reg-password">Password</label>
+        <input id="reg-password" class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-success w-100 py-3" type="submit">Create account</button>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-center text-secondary mt-4 mb-0">
+    Already registered? <a href="/login">Sign in</a>
+  </p>
+</main>
+
+<%- include('../partials/scripts', { scripts: ['/assets/theme.js', '/assets/auth.js'] }) %>

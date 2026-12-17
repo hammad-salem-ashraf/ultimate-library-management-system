@@ -1,0 +1,14 @@
+const s=require('../services/communityService');
+exports.faqs=async(req,res,next)=>{try{res.json({success:true,faqs:await s.listFaqs(req.query.include_archived==='true'&&(req.session.user.roles||[]).includes('administrator'))})}catch(e){next(e)}};
+exports.createFaq=async(req,res,next)=>{try{res.status(201).json({success:true,faq_id:await s.createFaq(req.body,req.session.user)})}catch(e){next(e)}};
+exports.updateFaq=async(req,res,next)=>{try{await s.updateFaq(Number(req.params.id),req.body,req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.archiveFaq=async(req,res,next)=>{try{await s.archiveFaq(Number(req.params.id),req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.announcements=async(req,res,next)=>{try{res.json({success:true,announcements:await s.announcements(req.session.user)})}catch(e){next(e)}};
+exports.createAnnouncement=async(req,res,next)=>{try{res.status(201).json({success:true,announcement_id:await s.createAnnouncement(req.body,req.session.user)})}catch(e){next(e)}};
+exports.archiveAnnouncement=async(req,res,next)=>{try{await s.archiveAnnouncement(Number(req.params.id),req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.feedback=async(req,res,next)=>{try{res.json({success:true,feedback:await s.listFeedback(req.session.user)})}catch(e){next(e)}};
+exports.createFeedback=async(req,res,next)=>{try{res.status(201).json({success:true,feedback_id:await s.createFeedback(req.body,req.session.user)})}catch(e){next(e)}};
+exports.respondFeedback=async(req,res,next)=>{try{await s.respondFeedback(Number(req.params.id),req.body,req.session.user);res.json({success:true})}catch(e){next(e)}};
+exports.complaints=async(req,res,next)=>{try{res.json({success:true,complaints:await s.listComplaints(req.session.user)})}catch(e){next(e)}};
+exports.createComplaint=async(req,res,next)=>{try{res.status(201).json({success:true,complaint_id:await s.createComplaint(req.body,req.session.user)})}catch(e){next(e)}};
+exports.updateComplaint=async(req,res,next)=>{try{await s.updateComplaint(Number(req.params.id),req.body,req.session.user);res.json({success:true})}catch(e){next(e)}};

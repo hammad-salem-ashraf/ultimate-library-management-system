@@ -1,0 +1,12 @@
+const router=require('express').Router();const {param,body,query}=require('express-validator');const {requireAuth}=require('../middleware/auth');const {requirePermission}=require('../middleware/rbac');const c=require('../controllers/facilityController');
+router.use(requireAuth);
+router.get('/rooms',c.rooms);
+router.get('/rooms/reservations/mine',c.mine);
+router.get('/visitors/mine',c.visits);
+router.post('/rooms',requirePermission('assets:manage'),body('name').notEmpty(),body('code').notEmpty(),body('capacity').isInt({min:1}),c.createRoom);
+router.post('/rooms/:roomId/reservations',param('roomId').isInt(),body('start_time').isISO8601(),body('end_time').isISO8601(),c.reserve);
+router.delete('/room-reservations/:id',param('id').isInt(),c.cancel);
+router.post('/visitors/checkin',c.checkin);
+router.patch('/visitors/:id/checkout',param('id').isInt(),c.checkout);
+router.get('/visitors/report',requirePermission('reports:view'),query('from').optional().isISO8601(),query('to').optional().isISO8601(),c.visitors);
+module.exports=router;
